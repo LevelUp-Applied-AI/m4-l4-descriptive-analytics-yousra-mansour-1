@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import pandas as pd; df = pd.read_csv\\('data/student_performance.csv'\\); print\\(df.shape\\); print\\(df.dtypes\\); print\\(df.isnull\\(\\).sum\\(\\)\\); print\\(df.describe\\(\\)\\)\")",
+      "Bash(python eda_analysis.py)",
+      "Bash(python -m pytest tests/ -v)"
+    ]
+  }
+}
