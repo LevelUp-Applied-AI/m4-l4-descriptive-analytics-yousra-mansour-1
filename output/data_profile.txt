@@ -1,0 +1,48 @@
+============================================================
+DATA PROFILE REPORT — Student Performance Dataset
+============================================================
+
+Shape: 2000 rows x 10 columns
+
+--- Data Types ---
+  student_id: str
+  department: str
+  semester: str
+  course_load: int64
+  study_hours_weekly: float64
+  gpa: float64
+  attendance_pct: float64
+  has_internship: str
+  commute_minutes: float64
+  scholarship: str
+
+--- Missing Values ---
+  student_id: 0 missing (0.00%)
+  department: 0 missing (0.00%)
+  semester: 0 missing (0.00%)
+  course_load: 0 missing (0.00%)
+  study_hours_weekly: 0 missing (0.00%)
+  gpa: 0 missing (0.00%)
+  attendance_pct: 0 missing (0.00%)
+  has_internship: 0 missing (0.00%)
+  commute_minutes: 181 missing (9.05%)
+  scholarship: 389 missing (19.45%)
+
+--- Missing Value Handling Decisions ---
+  commute_minutes: 181 missing (9.05%) — assumed MCAR (random GPS/survey dropout).
+    Decision: impute with the column MEDIAN (25 min) to preserve all rows
+    and avoid bias from a small, roughly symmetric gap in the middle of the range.
+  scholarship: 389 missing (19.45%) — 'None' is a legitimate scholarship status,
+    so NaN likely means 'no scholarship'. Decision: fill with the string 'None'
+    so the category is explicit rather than dropped.
+
+--- Descriptive Statistics (Numeric Columns) ---
+       course_load  study_hours_weekly          gpa  attendance_pct  commute_minutes
+count  2000.000000          2000.00000  2000.000000     2000.000000      1819.000000
+mean      4.470500            14.88105     2.774545       77.479650        25.547554
+std       1.110741             5.88398     0.427506       11.773926        11.565584
+min       3.000000             1.00000     1.310000       36.700000         5.000000
+25%       3.000000            10.90000     2.480000       69.900000        17.000000
+50%       4.000000            14.90000     2.785000       77.300000        25.000000
+75%       5.000000            19.00000     3.080000       86.000000        33.000000
+max       6.000000            33.00000     4.000000      100.000000        79.000000
